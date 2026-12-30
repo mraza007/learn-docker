@@ -13,6 +13,7 @@ import {
   CheckCircle,
   ChevronRight
 } from 'lucide-react';
+import { useT } from '@/i18n';
 
 type CommandPart = 'docker' | 'run' | 'hello-world' | null;
 type JourneyStep = 0 | 1 | 2 | 3 | 4 | 5;
@@ -78,6 +79,7 @@ const journeySteps = [
 ];
 
 export function InteractiveDockerRun({ onComplete }: { onComplete?: () => void }) {
+  const t = useT();
   const [selectedPart, setSelectedPart] = useState<CommandPart>(null);
   const [journeyStarted, setJourneyStarted] = useState(false);
   const [currentStep, setCurrentStep] = useState<JourneyStep>(0);
@@ -199,7 +201,7 @@ export function InteractiveDockerRun({ onComplete }: { onComplete?: () => void }
 
         {/* Command area */}
         <div className="p-6">
-          <p className="text-xs text-muted mb-4 font-mono">Click each part to learn what it does:</p>
+          <p className="text-xs text-muted mb-4 font-mono">{t('Click each part to learn what it does:')}</p>
 
           <div ref={commandRef} className="flex items-center gap-1 text-lg font-mono mb-6">
             <span className="text-primary mr-2">$</span>
@@ -225,10 +227,10 @@ export function InteractiveDockerRun({ onComplete }: { onComplete?: () => void }
               className={`p-4 rounded-lg border opacity-0 ${getPartBgColor(selectedPart)}`}
             >
               <h4 className={`font-mono font-bold mb-1 ${getPartColor(selectedPart)}`}>
-                {commandParts[selectedPart].title}
+                {t(commandParts[selectedPart].title)}
               </h4>
               <p className="text-sm text-muted">
-                {commandParts[selectedPart].description}
+                {t(commandParts[selectedPart].description)}
               </p>
             </div>
           )}
@@ -240,7 +242,7 @@ export function InteractiveDockerRun({ onComplete }: { onComplete?: () => void }
               className="mt-4 flex items-center gap-2 px-4 py-2 bg-primary/20 text-primary rounded-lg font-mono text-sm hover:bg-primary/30 transition-colors"
             >
               <Play className="w-4 h-4" />
-              Run Command
+              {t('Run Command')}
             </button>
           )}
 
@@ -269,13 +271,13 @@ export function InteractiveDockerRun({ onComplete }: { onComplete?: () => void }
       {journeyStarted && (
         <div className="bg-surface rounded-xl p-6 border border-muted/30">
           <div className="flex items-center justify-between mb-6">
-            <h4 className="font-mono text-sm text-text">What&apos;s Happening</h4>
+            <h4 className="font-mono text-sm text-text">{t("What's Happening")}</h4>
             {journeyComplete && (
               <button
                 onClick={resetJourney}
                 className="text-xs text-muted hover:text-text font-mono transition-colors"
               >
-                Reset
+                {t('Reset')}
               </button>
             )}
           </div>
@@ -323,11 +325,11 @@ export function InteractiveDockerRun({ onComplete }: { onComplete?: () => void }
                       )}
                     </div>
                     <p className={`mt-2 text-xs font-mono ${isCurrent ? 'text-text' : 'text-muted'}`}>
-                      {step.title}
+                      {t(step.title)}
                     </p>
                     {isCurrent && (
                       <p className="mt-1 text-[10px] text-muted max-w-[100px]">
-                        {step.description}
+                        {t(step.description)}
                       </p>
                     )}
                   </div>
@@ -340,9 +342,9 @@ export function InteractiveDockerRun({ onComplete }: { onComplete?: () => void }
           {journeyComplete && (
             <div className="mt-8 p-4 bg-primary/10 rounded-lg border border-primary/30 text-center">
               <CheckCircle className="w-6 h-6 text-primary mx-auto mb-2" />
-              <p className="text-sm text-primary font-mono">Container ran successfully!</p>
+              <p className="text-sm text-primary font-mono">{t('Container ran successfully!')}</p>
               <p className="text-xs text-muted mt-1">
-                The whole process took milliseconds. That&apos;s the power of containers.
+                {t("The whole process took milliseconds. That's the power of containers.")}
               </p>
             </div>
           )}
@@ -353,9 +355,7 @@ export function InteractiveDockerRun({ onComplete }: { onComplete?: () => void }
       {journeyComplete && (
         <div className="p-4 bg-secondary/10 rounded-lg border border-secondary/30">
           <p className="text-sm text-muted">
-            <span className="text-secondary font-mono font-bold">Key insight:</span> Docker didn&apos;t
-            boot an OS or start a VM. It just created an isolated process using the host&apos;s kernel.
-            That&apos;s why it was so fast!
+            <span className="text-secondary font-mono font-bold">{t('Key insight:')}</span>{t(" Docker didn't boot an OS or start a VM. It just created an isolated process using the host's kernel. That's why it was so fast!")}
           </p>
         </div>
       )}

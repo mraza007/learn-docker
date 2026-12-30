@@ -14,6 +14,7 @@ import {
   X,
   RotateCcw
 } from 'lucide-react';
+import { useT } from '@/i18n';
 
 interface PortMapping {
   hostPort: string;
@@ -28,9 +29,11 @@ interface RequestLog {
   port: string;
   status: 'success' | 'failed';
   message: string;
+  vars?: Record<string, string>;
 }
 
 export function NetworkVisualizer() {
+  const t = useT();
   const [portMappings, setPortMappings] = useState<PortMapping[]>([
     { hostPort: '8080', containerPort: '3000', container: 'web' },
   ]);
@@ -113,7 +116,8 @@ export function NetworkVisualizer() {
           to: `Host:${targetPort}`,
           port: targetPort,
           status: 'failed' as const,
-          message: `Port ${targetPort} not mapped - connection refused`,
+          message: 'Port {port} not mapped - connection refused',
+          vars: { port: targetPort },
         }, ...prev].slice(0, 5));
         setAnimatingRequest(null);
         if (packetRef.current) anime.set(packetRef.current, { opacity: 0 });
@@ -160,7 +164,8 @@ export function NetworkVisualizer() {
         to: '',
         port: newMapping.hostPort,
         status: 'failed' as const,
-        message: `Port ${newMapping.hostPort} already in use!`,
+        message: 'Port {port} already in use!',
+        vars: { port: newMapping.hostPort },
       }, ...prev].slice(0, 5));
       return;
     }
@@ -196,7 +201,7 @@ export function NetworkVisualizer() {
             <div className="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center border border-secondary/50">
               <Globe className="w-6 h-6 text-secondary" />
             </div>
-            <span className="text-xs text-muted mt-1 font-mono">Internet</span>
+            <span className="text-xs text-muted mt-1 font-mono">{t('Internet')}</span>
           </div>
 
           {/* Connection line Internet → Host */}
@@ -206,7 +211,7 @@ export function NetworkVisualizer() {
           <div className="absolute top-24 left-1/2 -translate-x-1/2 w-full max-w-md px-4">
             <div className="bg-surface/80 rounded-xl p-4 border border-muted/30">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs text-muted font-mono">Host (192.168.1.100)</span>
+                <span className="text-xs text-muted font-mono">{t('Host (192.168.1.100)')}</span>
                 <div className="flex gap-1">
                   {portMappings.map(m => (
                     <span key={m.hostPort} className="text-xs bg-primary/20 text-primary px-2 py-0.5 rounded font-mono">
@@ -219,7 +224,7 @@ export function NetworkVisualizer() {
               {/* Docker Bridge */}
               <div className="bg-terminal rounded-lg p-4">
                 <div className="text-xs text-muted mb-3 text-center font-mono">
-                  docker0 bridge (172.17.0.1)
+                  {t('docker0 bridge (172.17.0.1)')}
                 </div>
 
                 {/* Containers */}
@@ -240,7 +245,7 @@ export function NetworkVisualizer() {
                         <Server className="w-6 h-6 text-primary" />
                       </div>
                       <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] bg-surface px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                        Click to ping api
+                        {t('Click to ping api')}
                       </span>
                     </button>
                     <span className="text-xs font-mono text-primary mt-2">web</span>
@@ -263,7 +268,7 @@ export function NetworkVisualizer() {
                         <Database className="w-6 h-6 text-secondary" />
                       </div>
                       <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] bg-surface px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                        Click to ping web
+                        {t('Click to ping web')}
                       </span>
                     </button>
                     <span className="text-xs font-mono text-secondary mt-2">api</span>
@@ -277,11 +282,11 @@ export function NetworkVisualizer() {
           {/* Stage indicator */}
           {animatingRequest && (
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-primary/20 text-primary px-3 py-1 rounded-full text-xs font-mono">
-              {requestStage === 0 && 'Request sent...'}
-              {requestStage === 1 && 'Reaching host...'}
-              {requestStage === 2 && 'NAT translation...'}
-              {requestStage === 3 && 'Routing to container...'}
-              {requestStage === 4 && 'Delivered!'}
+              {requestStage === 0 && t('Request sent...')}
+              {requestStage === 1 && t('Reaching host...')}
+              {requestStage === 2 && t('NAT translation...')}
+              {requestStage === 3 && t('Routing to container...')}
+              {requestStage === 4 && t('Delivered!')}
             </div>
           )}
         </div>
@@ -292,7 +297,7 @@ export function NetworkVisualizer() {
         <div className="flex items-center justify-between mb-4">
           <h4 className="font-mono text-sm text-text flex items-center gap-2">
             <Settings className="w-4 h-4" />
-            Port Mappings
+            {t('Port Mappings')}
           </h4>
           <div className="flex gap-2">
             <button
@@ -300,7 +305,7 @@ export function NetworkVisualizer() {
               onClick={() => setShowMappingForm(!showMappingForm)}
               className="text-xs text-primary hover:text-primary/80 font-mono"
             >
-              + Add mapping
+              {t('+ Add mapping')}
             </button>
             <button
               type="button"
@@ -308,7 +313,7 @@ export function NetworkVisualizer() {
               className="text-xs text-muted hover:text-text font-mono flex items-center gap-1"
             >
               <RotateCcw className="w-3 h-3" />
-              Reset
+              {t('Reset')}
             </button>
           </div>
         </div>
@@ -321,7 +326,7 @@ export function NetworkVisualizer() {
               className="flex items-center justify-between bg-background rounded-lg px-4 py-2"
             >
               <div className="flex items-center gap-3 font-mono text-sm">
-                <span className="text-secondary">Host:{mapping.hostPort}</span>
+                <span className="text-secondary">{t('Host:')}{mapping.hostPort}</span>
                 <ArrowRight className="w-4 h-4 text-muted" />
                 <span className="text-primary">{mapping.container}:{mapping.containerPort}</span>
               </div>
@@ -333,7 +338,7 @@ export function NetworkVisualizer() {
                   className="text-xs bg-primary/20 text-primary px-2 py-1 rounded hover:bg-primary/30 transition-colors font-mono"
                 >
                   <Wifi className="w-3 h-3 inline mr-1" />
-                  Test
+                  {t('Test')}
                 </button>
                 <button
                   type="button"
@@ -348,7 +353,7 @@ export function NetworkVisualizer() {
 
           {portMappings.length === 0 && (
             <div className="text-center text-sm text-muted py-4">
-              No port mappings. External traffic can&apos;t reach containers.
+              {t("No port mappings. External traffic can't reach containers.")}
             </div>
           )}
         </div>
@@ -356,7 +361,7 @@ export function NetworkVisualizer() {
         {/* Add mapping form */}
         {showMappingForm && (
           <div className="flex flex-wrap items-center gap-2 p-3 bg-background rounded-lg">
-            <span className="text-xs text-muted">Host port:</span>
+            <span className="text-xs text-muted">{t('Host port:')}</span>
             <input
               type="text"
               value={newMapping.hostPort}
@@ -387,7 +392,7 @@ export function NetworkVisualizer() {
               className="px-3 py-1 bg-primary/20 text-primary rounded text-sm hover:bg-primary/30 flex items-center gap-1"
             >
               <Check className="w-4 h-4" />
-              Add
+              {t('Add')}
             </button>
           </div>
         )}
@@ -395,14 +400,14 @@ export function NetworkVisualizer() {
         {/* Test unmapped port */}
         <div className="mt-4 pt-4 border-t border-muted/20">
           <div className="flex items-center gap-2">
-            <span className="text-xs text-muted">Try unmapped port:</span>
+            <span className="text-xs text-muted">{t('Try unmapped port:')}</span>
             <button
               type="button"
               onClick={() => sendExternalRequest('9999')}
               disabled={!!animatingRequest}
               className="text-xs bg-danger/20 text-danger px-3 py-1 rounded hover:bg-danger/30 transition-colors font-mono"
             >
-              Request :9999
+              {t('Request :9999')}
             </button>
           </div>
         </div>
@@ -411,7 +416,7 @@ export function NetworkVisualizer() {
       {/* Request Log */}
       {requestLogs.length > 0 && (
         <div className="bg-terminal rounded-xl p-4 border border-muted/30">
-          <h4 className="font-mono text-xs text-muted mb-3">Request Log</h4>
+          <h4 className="font-mono text-xs text-muted mb-3">{t('Request Log')}</h4>
           <div className="space-y-1">
             {requestLogs.map(log => (
               <div
@@ -425,7 +430,7 @@ export function NetworkVisualizer() {
                 ) : (
                   <X className="w-3 h-3" />
                 )}
-                {log.message}
+                {t(log.message, log.vars)}
               </div>
             ))}
           </div>
@@ -435,10 +440,8 @@ export function NetworkVisualizer() {
       {/* Key insight */}
       <div className="p-4 bg-primary/10 rounded-lg border border-primary/30">
         <p className="text-sm text-muted">
-          <span className="text-primary font-mono font-bold">Port mapping (-p): </span>
-          External traffic hits the host port, gets NAT-translated, and routes to the container port.
-          Without a mapping, containers are invisible to the outside world. Containers can always
-          talk to each other by name on the same network.
+          <span className="text-primary font-mono font-bold">{t('Port mapping (-p): ')}</span>
+          {t('External traffic hits the host port, gets NAT-translated, and routes to the container port. Without a mapping, containers are invisible to the outside world. Containers can always talk to each other by name on the same network.')}
         </p>
       </div>
     </div>

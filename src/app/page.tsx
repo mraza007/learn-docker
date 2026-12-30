@@ -12,10 +12,15 @@ import {
   Layer8Architecture,
 } from '@/components/layers';
 import { HeroSection } from '@/components/hero/HeroSection';
+import { LanguageToggle } from '@/components/ui';
+import { useT } from '@/i18n';
 
 export default function Home() {
+  const t = useT();
   return (
     <main className="relative overflow-x-hidden">
+      <LanguageToggle />
+
       {/* Immersive Hero */}
       <HeroSection />
 
@@ -33,9 +38,9 @@ export default function Home() {
       {/* Footer */}
       <footer className="py-8 px-4 border-t border-muted/20">
         <div className="max-w-4xl mx-auto text-center text-sm text-muted font-mono space-y-2">
-          <div>Docker Made Easy — Learn Docker Internals</div>
+          <div>{t('Docker Made Easy — Learn Docker Internals')}</div>
           <div>
-            Built by{' '}
+            {t('Built by')}{' '}
             <a
               href="https://github.com/mraza007"
               target="_blank"

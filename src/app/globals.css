@@ -22,8 +22,8 @@
   --color-danger: var(--danger);
   --color-text: var(--text);
   --color-muted: var(--muted);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-inter), system-ui, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", monospace;
 }
 
 body {

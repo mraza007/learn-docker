@@ -12,6 +12,7 @@ import {
   ArrowDown,
   RotateCcw
 } from 'lucide-react';
+import { useT } from '@/i18n';
 
 interface DockerfileLine {
   id: string;
@@ -79,6 +80,7 @@ interface LayerState {
 }
 
 export function LayerCaching() {
+  const t = useT();
   const [layerStates, setLayerStates] = useState<LayerState[]>(
     DOCKERFILE_LINES.map(line => ({
       id: line.id,
@@ -206,18 +208,18 @@ export function LayerCaching() {
     <div className="space-y-6">
       <div className="bg-surface rounded-xl p-6 border border-muted/30">
         <div className="flex items-center justify-between mb-4">
-          <h4 className="font-mono text-sm text-text">Layer Caching</h4>
+          <h4 className="font-mono text-sm text-text">{t('Layer Caching')}</h4>
           <button
             onClick={reset}
             className="text-xs text-muted hover:text-text font-mono transition-colors flex items-center gap-1"
           >
             <RotateCcw className="w-3 h-3" />
-            Reset
+            {t('Reset')}
           </button>
         </div>
 
         <p className="text-xs text-muted mb-6">
-          Click any line to mark it as &quot;changed&quot;. Then rebuild to see what happens.
+          {t('Click any line to mark it as "changed". Then rebuild to see what happens.')}
         </p>
 
         {/* Dockerfile with clickable lines */}
@@ -268,7 +270,7 @@ export function LayerCaching() {
                   {isModified && (
                     <span className="text-xs text-warning font-mono flex items-center gap-1">
                       <Edit3 className="w-3 h-3" />
-                      changed
+                      {t('changed')}
                     </span>
                   )}
 
@@ -283,7 +285,7 @@ export function LayerCaching() {
                   {/* Hover hint */}
                   <div className="absolute left-full ml-2 invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-opacity
                     text-xs text-muted whitespace-nowrap pointer-events-none z-10 bg-surface px-2 py-1 rounded">
-                    {line.description}
+                    {t(line.description)}
                   </div>
                 </div>
               );
@@ -295,12 +297,12 @@ export function LayerCaching() {
         {modifiedCount > 0 && !buildComplete && (
           <div className="mb-4 p-3 bg-warning/10 border border-warning/30 rounded-lg">
             <p className="text-sm text-warning font-mono">
-              <span className="font-bold">{modifiedCount} line(s) changed</span>
+              <span className="font-bold">{t('{count} line(s) changed', { count: modifiedCount })}</span>
               {' '}&rarr;{' '}
-              <span className="text-danger">{rebuildCount} layer(s) will rebuild</span>
+              <span className="text-danger">{t('{count} layer(s) will rebuild', { count: rebuildCount })}</span>
             </p>
             <p className="text-xs text-muted mt-1">
-              Docker rebuilds from the first changed layer onwards. Everything after must rebuild!
+              {t('Docker rebuilds from the first changed layer onwards. Everything after must rebuild!')}
             </p>
           </div>
         )}
@@ -319,12 +321,12 @@ export function LayerCaching() {
           {isBuilding ? (
             <>
               <RefreshCw className="w-4 h-4 animate-spin" />
-              Building...
+              {t('Building...')}
             </>
           ) : (
             <>
               <Zap className="w-4 h-4" />
-              Rebuild Image
+              {t('Rebuild Image')}
             </>
           )}
         </button>
@@ -336,13 +338,13 @@ export function LayerCaching() {
           <div className="bg-primary/10 rounded-lg p-4 border border-primary/30 text-center">
             <Clock className="w-6 h-6 text-primary mx-auto mb-2" />
             <p className="text-2xl font-mono text-primary">{cachedTime.toFixed(1)}s</p>
-            <p className="text-xs text-muted">Saved by caching</p>
+            <p className="text-xs text-muted">{t('Saved by caching')}</p>
           </div>
 
           <div className="bg-danger/10 rounded-lg p-4 border border-danger/30 text-center">
             <RefreshCw className="w-6 h-6 text-danger mx-auto mb-2" />
             <p className="text-2xl font-mono text-danger">{totalBuildTime.toFixed(1)}s</p>
-            <p className="text-xs text-muted">Actual build time</p>
+            <p className="text-xs text-muted">{t('Actual build time')}</p>
           </div>
         </div>
       )}
@@ -350,9 +352,7 @@ export function LayerCaching() {
       {/* Key insight */}
       <div className="p-4 bg-secondary/10 rounded-lg border border-secondary/30">
         <p className="text-sm text-muted">
-          <span className="text-secondary font-mono font-bold">Cache strategy:</span> Put things that
-          change rarely at the top (base image, dependencies). Put things that change often at the
-          bottom (your code). This maximizes cache hits!
+          <span className="text-secondary font-mono font-bold">{t('Cache strategy:')}</span>{t(' Put things that change rarely at the top (base image, dependencies). Put things that change often at the bottom (your code). This maximizes cache hits!')}
         </p>
       </div>
     </div>

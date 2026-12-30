@@ -6,8 +6,10 @@ import { FadeIn } from '@/components/ui';
 import { CgroupsSimulator } from '@/components/simulations/CgroupsSimulator';
 import { useProgressStore, useHydrated } from '@/stores/progressStore';
 import { Gauge, AlertTriangle } from 'lucide-react';
+import { useT } from '@/i18n';
 
 export function Layer4Cgroups() {
+  const t = useT();
   const { isUnlocked, unlockLayer } = useProgressStore();
   const hydrated = useHydrated();
 
@@ -30,10 +32,10 @@ export function Layer4Cgroups() {
         {/* Header */}
         <FadeIn className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-mono font-bold text-text mb-4">
-            Resource <span className="text-primary">Control</span>
+            {t('Resource ')}<span className="text-primary">{t('Control')}</span>
           </h2>
           <p className="text-muted text-lg max-w-2xl mx-auto">
-            Cgroups (control groups) limit how much CPU, memory, and I/O a container can use.
+            {t('Cgroups (control groups) limit how much CPU, memory, and I/O a container can use.')}
           </p>
         </FadeIn>
 
@@ -47,19 +49,18 @@ export function Layer4Cgroups() {
                 </div>
               </div>
               <div>
-                <h3 className="text-xl font-mono text-text mb-3">Why Limit Resources?</h3>
+                <h3 className="text-xl font-mono text-text mb-3">{t('Why Limit Resources?')}</h3>
                 <p className="text-muted mb-4">
-                  Without limits, a single container could consume all system resources and starve others.
-                  Cgroups enforce fair sharing and prevent &quot;noisy neighbor&quot; problems.
+                  {t('Without limits, a single container could consume all system resources and starve others. Cgroups enforce fair sharing and prevent "noisy neighbor" problems.')}
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="bg-background rounded-lg p-3">
-                    <div className="font-mono text-warning text-sm">CPU</div>
-                    <div className="text-xs text-muted">Throttled when over limit</div>
+                    <div className="font-mono text-warning text-sm">{t('CPU')}</div>
+                    <div className="text-xs text-muted">{t('Throttled when over limit')}</div>
                   </div>
                   <div className="bg-background rounded-lg p-3">
-                    <div className="font-mono text-danger text-sm">Memory</div>
-                    <div className="text-xs text-muted">OOM killed when exceeded</div>
+                    <div className="font-mono text-danger text-sm">{t('Memory')}</div>
+                    <div className="text-xs text-muted">{t('OOM killed when exceeded')}</div>
                   </div>
                 </div>
               </div>
@@ -70,7 +71,7 @@ export function Layer4Cgroups() {
         {/* Interactive simulator */}
         <FadeIn delay={0.3} className="mb-16">
           <h3 className="text-xl font-mono text-text mb-6 text-center">
-            Try It: Set Resource Limits
+            {t('Try It: Set Resource Limits')}
           </h3>
           <CgroupsSimulator />
         </FadeIn>
@@ -80,9 +81,8 @@ export function Layer4Cgroups() {
           <div className="bg-danger/10 border border-danger/30 rounded-xl p-4 flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-danger flex-shrink-0 mt-0.5" />
             <div className="text-sm">
-              <span className="text-danger font-mono">Important:</span>
-              <span className="text-muted"> Memory limits are hard limits. If a container exceeds its memory limit,
-              the kernel&apos;s OOM killer terminates it immediately. Always set limits with some headroom!</span>
+              <span className="text-danger font-mono">{t('Important:')}</span>
+              <span className="text-muted">{t(" Memory limits are hard limits. If a container exceeds its memory limit, the kernel's OOM killer terminates it immediately. Always set limits with some headroom!")}</span>
             </div>
           </div>
         </FadeIn>

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Server, Database, MemoryStick, Play, Square, RefreshCw } from 'lucide-react';
+import { useT } from '@/i18n';
 
 type ContainerState = 'stopped' | 'starting' | 'running';
 
@@ -16,6 +17,7 @@ interface Service {
 }
 
 export function ComposeVisualizer() {
+  const t = useT();
   const [services, setServices] = useState<Service[]>([
     { name: 'db', icon: <Database className="w-6 h-6" />, color: 'warning', state: 'stopped', port: '5432' },
     { name: 'redis', icon: <MemoryStick className="w-6 h-6" />, color: 'danger', state: 'stopped', port: '6379' },
@@ -94,7 +96,7 @@ export function ComposeVisualizer() {
 
         {/* Visual representation */}
         <div>
-          <h4 className="font-mono text-sm text-muted mb-3">Service Status</h4>
+          <h4 className="font-mono text-sm text-muted mb-3">{t('Service Status')}</h4>
           <div className="space-y-3">
             {services.map((service) => (
               <motion.div
@@ -125,7 +127,7 @@ export function ComposeVisualizer() {
                   <div className="font-mono text-sm text-text">{service.name}</div>
                   {service.depends && (
                     <div className="text-xs text-muted">
-                      depends: {service.depends.join(', ')}
+                      {t('depends: ')}{service.depends.join(', ')}
                     </div>
                   )}
                 </div>
@@ -141,11 +143,11 @@ export function ComposeVisualizer() {
                         animate={{ opacity: [1, 0.5, 1] }}
                         transition={{ repeat: Infinity, duration: 0.5 }}
                       >
-                        starting...
+                        {t('starting...')}
                       </motion.span>
                     )}
-                    {service.state === 'running' && '● running'}
-                    {service.state === 'stopped' && '○ stopped'}
+                    {service.state === 'running' && t('● running')}
+                    {service.state === 'stopped' && t('○ stopped')}
                   </div>
                 </div>
               </motion.div>
@@ -189,7 +191,7 @@ export function ComposeVisualizer() {
           animate={{ opacity: 1, height: 'auto' }}
           className="mt-6 pt-6 border-t border-muted/30"
         >
-          <div className="text-center text-sm text-muted mb-3">Service Communication</div>
+          <div className="text-center text-sm text-muted mb-3">{t('Service Communication')}</div>
           <div className="flex items-center justify-center gap-2 font-mono text-xs">
             <span className="text-primary">web</span>
             <span className="text-muted">→</span>

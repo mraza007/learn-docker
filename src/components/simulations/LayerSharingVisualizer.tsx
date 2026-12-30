@@ -9,6 +9,7 @@ import {
   Check,
   ChevronRight
 } from 'lucide-react';
+import { useT } from '@/i18n';
 
 interface ImageLayer {
   id: string;
@@ -71,6 +72,7 @@ const IMAGES: DockerImage[] = [
 ];
 
 export function LayerSharingVisualizer() {
+  const t = useT();
   const [selectedImages, setSelectedImages] = useState<string[]>(['python-app']);
   const [showConnections, setShowConnections] = useState(false);
 
@@ -166,10 +168,10 @@ export function LayerSharingVisualizer() {
   return (
     <div className="space-y-6">
       <div className="bg-surface rounded-xl p-6 border border-muted/30">
-        <h4 className="font-mono text-sm text-text mb-4">Layer Sharing</h4>
+        <h4 className="font-mono text-sm text-text mb-4">{t('Layer Sharing')}</h4>
 
         <p className="text-xs text-muted mb-6">
-          Select multiple images to see how they share layers.
+          {t('Select multiple images to see how they share layers.')}
         </p>
 
         {/* Image Selector */}
@@ -222,7 +224,7 @@ export function LayerSharingVisualizer() {
                           ${isShared && selectedImages.length > 1 ? 'ring-2 ring-primary/50' : ''}`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-mono truncate">{layer.name}</span>
+                          <span className="text-xs font-mono truncate">{t(layer.name)}</span>
                           <span className="text-[10px] opacity-60 whitespace-nowrap">{layer.size}MB</span>
                         </div>
 
@@ -265,33 +267,33 @@ export function LayerSharingVisualizer() {
         <div className="bg-primary/10 rounded-xl p-6 border border-primary/30">
           <div className="flex items-center gap-2 mb-4">
             <HardDrive className="w-5 h-5 text-primary" />
-            <h4 className="font-mono text-sm text-text">Storage Analysis</h4>
+            <h4 className="font-mono text-sm text-text">{t('Storage Analysis')}</h4>
           </div>
 
           <div className="grid md:grid-cols-3 gap-4 text-center">
             <div>
               <p className="text-2xl font-mono text-muted line-through">{storage.naive}MB</p>
-              <p className="text-xs text-muted">Without sharing</p>
+              <p className="text-xs text-muted">{t('Without sharing')}</p>
             </div>
 
             <div>
               <p className="text-2xl font-mono text-primary">{storage.actual}MB</p>
-              <p className="text-xs text-muted">Actual storage</p>
+              <p className="text-xs text-muted">{t('Actual storage')}</p>
             </div>
 
             <div>
               <p className="text-2xl font-mono text-primary">{storage.saved}MB</p>
-              <p className="text-xs text-primary">Saved!</p>
+              <p className="text-xs text-primary">{t('Saved!')}</p>
             </div>
           </div>
 
           <div className="mt-4 pt-4 border-t border-primary/20">
             <p className="text-sm text-center text-muted">
-              <span className="text-primary font-bold">{sharedLayers.length} layers</span> are shared
-              between {selectedImages.length} images, saving{' '}
+              <span className="text-primary font-bold">{t('{count} layers', { count: sharedLayers.length })}</span>
+              {t(' are shared between {count} images, saving ', { count: selectedImages.length })}
               <span className="text-primary font-bold">
                 {Math.round((storage.saved / storage.naive) * 100)}%
-              </span> storage
+              </span>{t(' storage')}
             </p>
           </div>
         </div>
@@ -300,14 +302,14 @@ export function LayerSharingVisualizer() {
       {/* Shared layers list */}
       {sharedLayers.length > 0 && selectedImages.length > 1 && (
         <div className="bg-surface rounded-xl p-4 border border-muted/30">
-          <h5 className="font-mono text-xs text-muted mb-3">Shared Layers:</h5>
+          <h5 className="font-mono text-xs text-muted mb-3">{t('Shared Layers:')}</h5>
           <div className="flex flex-wrap gap-2">
             {sharedLayers.map(layer => (
               <div
                 key={layer.id}
                 className={`text-xs font-mono px-2 py-1 rounded border ${getColorClasses(layer.color)}`}
               >
-                {layer.name} ({layer.size}MB)
+                {t(layer.name)} ({layer.size}MB)
               </div>
             ))}
           </div>
@@ -317,9 +319,7 @@ export function LayerSharingVisualizer() {
       {/* Key insight */}
       <div className="p-4 bg-secondary/10 rounded-lg border border-secondary/30">
         <p className="text-sm text-muted">
-          <span className="text-secondary font-mono font-bold">Why this matters:</span> When you
-          pull a new image, Docker only downloads layers you don&apos;t have. If you already have
-          the base layers from another image, the pull is almost instant!
+          <span className="text-secondary font-mono font-bold">{t('Why this matters:')}</span>{t(" When you pull a new image, Docker only downloads layers you don't have. If you already have the base layers from another image, the pull is almost instant!")}
         </p>
       </div>
     </div>
