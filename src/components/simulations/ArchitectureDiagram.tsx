@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Terminal, Server, Box, Layers, Cpu, ArrowDown } from 'lucide-react';
+import { useT } from '@/i18n';
 
 interface Component {
   id: string;
@@ -20,6 +21,7 @@ const components: Component[] = [
 ];
 
 export function ArchitectureDiagram() {
+  const t = useT();
   const [activeComponent, setActiveComponent] = useState<string | null>(null);
 
   const active = components.find(c => c.id === activeComponent);
@@ -65,7 +67,7 @@ export function ArchitectureDiagram() {
             <Server className="w-6 h-6 text-secondary" />
             <div>
               <div className="font-mono text-text">dockerd</div>
-              <div className="text-xs text-muted">Docker Daemon (REST API on /var/run/docker.sock)</div>
+              <div className="text-xs text-muted">{t('Docker Daemon (REST API on /var/run/docker.sock)')}</div>
             </div>
           </div>
         </motion.div>
@@ -88,7 +90,7 @@ export function ArchitectureDiagram() {
             <Layers className="w-6 h-6 text-warning" />
             <div>
               <div className="font-mono text-text">containerd</div>
-              <div className="text-xs text-muted">Container runtime (image pull, storage, networking)</div>
+              <div className="text-xs text-muted">{t('Container runtime (image pull, storage, networking)')}</div>
             </div>
           </div>
         </motion.div>
@@ -111,7 +113,7 @@ export function ArchitectureDiagram() {
             <Box className="w-6 h-6 text-danger" />
             <div>
               <div className="font-mono text-text">runc</div>
-              <div className="text-xs text-muted">OCI runtime (spawns container processes)</div>
+              <div className="text-xs text-muted">{t('OCI runtime (spawns container processes)')}</div>
             </div>
           </div>
         </motion.div>
@@ -133,8 +135,8 @@ export function ArchitectureDiagram() {
           <div className="flex items-center gap-3">
             <Cpu className="w-6 h-6 text-muted" />
             <div>
-              <div className="font-mono text-text">Linux Kernel</div>
-              <div className="text-xs text-muted">namespaces, cgroups, seccomp, capabilities</div>
+              <div className="font-mono text-text">{t('Linux Kernel')}</div>
+              <div className="text-xs text-muted">{t('namespaces, cgroups, seccomp, capabilities')}</div>
             </div>
           </div>
         </motion.div>
@@ -163,10 +165,10 @@ export function ArchitectureDiagram() {
             }`}>
               {active.name}
             </div>
-            <p className="text-sm text-muted">{active.description}</p>
+            <p className="text-sm text-muted">{t(active.description)}</p>
           </div>
         ) : (
-          <p className="text-sm text-muted text-center">Click a component to learn more</p>
+          <p className="text-sm text-muted text-center">{t('Click a component to learn more')}</p>
         )}
       </motion.div>
     </div>

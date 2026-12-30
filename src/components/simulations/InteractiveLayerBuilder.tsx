@@ -13,6 +13,7 @@ import {
   CheckCircle,
   Layers
 } from 'lucide-react';
+import { useT } from '@/i18n';
 
 interface DockerInstruction {
   id: string;
@@ -106,6 +107,7 @@ interface BuiltLayer {
 }
 
 export function InteractiveLayerBuilder({ onComplete }: { onComplete?: () => void }) {
+  const t = useT();
   const [builtLayers, setBuiltLayers] = useState<BuiltLayer[]>([]);
   const [draggingInstruction, setDraggingInstruction] = useState<DockerInstruction | null>(null);
   const [isDropZoneActive, setIsDropZoneActive] = useState(false);
@@ -239,20 +241,20 @@ export function InteractiveLayerBuilder({ onComplete }: { onComplete?: () => voi
       {/* Available Instructions */}
       <div className="bg-surface rounded-xl p-6 border border-muted/30">
         <div className="flex items-center justify-between mb-4">
-          <h4 className="font-mono text-sm text-text">Dockerfile Instructions</h4>
+          <h4 className="font-mono text-sm text-text">{t('Dockerfile Instructions')}</h4>
           {builtLayers.length > 0 && (
             <button
               onClick={reset}
               className="text-xs text-muted hover:text-text font-mono transition-colors"
             >
-              Reset
+              {t('Reset')}
             </button>
           )}
         </div>
 
         <p className="text-xs text-muted mb-4">
-          Drag instructions to build your image. {builtLayers.length === 0 && (
-            <span className="text-secondary">Start with a FROM instruction.</span>
+          {t('Drag instructions to build your image. ')}{builtLayers.length === 0 && (
+            <span className="text-secondary">{t('Start with a FROM instruction.')}</span>
           )}
         </p>
 
@@ -295,7 +297,7 @@ export function InteractiveLayerBuilder({ onComplete }: { onComplete?: () => voi
           <div className="text-center mb-4">
             <span className="text-primary font-mono text-sm flex items-center justify-center gap-2">
               <Layers className="w-4 h-4" />
-              Image Layers
+              {t('Image Layers')}
             </span>
           </div>
 
@@ -303,7 +305,7 @@ export function InteractiveLayerBuilder({ onComplete }: { onComplete?: () => voi
             <div className="flex items-center justify-center h-48 text-muted/50 text-sm">
               <div className="text-center">
                 <Plus className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                Drop instructions here
+                {t('Drop instructions here')}
               </div>
             </div>
           ) : (
@@ -358,10 +360,10 @@ export function InteractiveLayerBuilder({ onComplete }: { onComplete?: () => voi
 
           <div className="p-4 font-mono text-sm min-h-[260px]">
             {builtLayers.length === 0 ? (
-              <div className="text-muted/50 italic"># Your Dockerfile will appear here</div>
+              <div className="text-muted/50 italic">{t('# Your Dockerfile will appear here')}</div>
             ) : (
               <>
-                <div className="text-muted mb-2"># Auto-generated Dockerfile</div>
+                <div className="text-muted mb-2">{t('# Auto-generated Dockerfile')}</div>
                 {builtLayers.map((layer, index) => (
                   <div
                     key={`dockerfile-${index}`}
@@ -377,9 +379,9 @@ export function InteractiveLayerBuilder({ onComplete }: { onComplete?: () => voi
           {/* Size indicator */}
           {builtLayers.length > 0 && (
             <div className="px-4 py-3 border-t border-muted/30 flex justify-between text-xs font-mono">
-              <span className="text-muted">Total layers: {builtLayers.length}</span>
+              <span className="text-muted">{t('Total layers: {count}', { count: builtLayers.length })}</span>
               <span className="text-primary">
-                Size: ~{builtLayers[builtLayers.length - 1]?.cumulativeSize.toFixed(1)}MB
+                {t('Size: ~{size}MB', { size: builtLayers[builtLayers.length - 1].cumulativeSize.toFixed(1) })}
               </span>
             </div>
           )}
@@ -393,9 +395,9 @@ export function InteractiveLayerBuilder({ onComplete }: { onComplete?: () => voi
           className="p-4 bg-primary/10 rounded-lg border border-primary/30 text-center opacity-0"
         >
           <CheckCircle className="w-6 h-6 text-primary mx-auto mb-2" />
-          <p className="text-sm text-primary font-mono">Image built successfully!</p>
+          <p className="text-sm text-primary font-mono">{t('Image built successfully!')}</p>
           <p className="text-xs text-muted mt-1">
-            Each instruction created a layer. Layers are stacked bottom-to-top.
+            {t('Each instruction created a layer. Layers are stacked bottom-to-top.')}
           </p>
         </div>
       )}
@@ -403,9 +405,7 @@ export function InteractiveLayerBuilder({ onComplete }: { onComplete?: () => voi
       {/* Educational Insight */}
       <div className="p-4 bg-secondary/10 rounded-lg border border-secondary/30">
         <p className="text-sm text-muted">
-          <span className="text-secondary font-mono font-bold">Why layers?</span> Each layer is a
-          snapshot of filesystem changes. When you rebuild, Docker can reuse unchanged layers from
-          cache instead of recreating them. This makes builds fast!
+          <span className="text-secondary font-mono font-bold">{t('Why layers?')}</span>{t(' Each layer is a snapshot of filesystem changes. When you rebuild, Docker can reuse unchanged layers from cache instead of recreating them. This makes builds fast!')}
         </p>
       </div>
     </div>

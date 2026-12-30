@@ -6,8 +6,10 @@ import { FadeIn } from '@/components/ui';
 import { NamespaceExplorer } from '@/components/simulations/NamespaceExplorer';
 import { useProgressStore, useHydrated } from '@/stores/progressStore';
 import { Shield } from 'lucide-react';
+import { useT } from '@/i18n';
 
 export function Layer3Isolation() {
+  const t = useT();
   const { isUnlocked, unlockLayer } = useProgressStore();
   const hydrated = useHydrated();
   const headerRef = useRef<HTMLDivElement>(null);
@@ -46,11 +48,10 @@ export function Layer3Isolation() {
         {/* Header */}
         <div ref={headerRef} className="text-center mb-12">
           <h2 className="animate-item opacity-0 text-4xl md:text-5xl font-mono font-bold text-text mb-4">
-            <span className="text-primary">Isolation</span> with Namespaces
+            <span className="text-primary">{t('Isolation')}</span>{t(' with Namespaces')}
           </h2>
           <p className="animate-item opacity-0 text-muted text-lg max-w-2xl mx-auto">
-            Linux namespaces are the magic behind container isolation. They make containers
-            think they&apos;re alone on the system.
+            {t("Linux namespaces are the magic behind container isolation. They make containers think they're alone on the system.")}
           </p>
         </div>
 
@@ -62,9 +63,9 @@ export function Layer3Isolation() {
                 <Shield className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <h3 className="font-mono text-text">What are Namespaces?</h3>
+                <h3 className="font-mono text-text">{t('What are Namespaces?')}</h3>
                 <p className="text-xs text-muted">
-                  Each namespace type isolates a different system resource
+                  {t('Each namespace type isolates a different system resource')}
                 </p>
               </div>
             </div>
@@ -78,8 +79,8 @@ export function Layer3Isolation() {
               ].map((ns) => (
                 <div key={ns.name} className="bg-background rounded-lg p-3 text-center">
                   <div className="font-mono text-primary text-sm font-bold">{ns.name}</div>
-                  <div className="text-xs text-text">{ns.desc}</div>
-                  <div className="text-[10px] text-muted mt-1">{ns.detail}</div>
+                  <div className="text-xs text-text">{t(ns.desc)}</div>
+                  <div className="text-[10px] text-muted mt-1">{t(ns.detail)}</div>
                 </div>
               ))}
             </div>
@@ -89,7 +90,7 @@ export function Layer3Isolation() {
         {/* Interactive namespace explorer */}
         <FadeIn delay={0.2} className="mb-12">
           <h3 className="text-xl font-mono text-text mb-6 text-center">
-            Explore: Same Command, Different World
+            {t('Explore: Same Command, Different World')}
           </h3>
           <NamespaceExplorer />
         </FadeIn>
@@ -97,7 +98,7 @@ export function Layer3Isolation() {
         {/* Additional namespaces */}
         <FadeIn delay={0.3}>
           <div className="text-center text-sm text-muted">
-            <p>Linux also provides IPC, UTS, and Cgroup namespaces for complete isolation.</p>
+            <p>{t('Linux also provides IPC, UTS, and Cgroup namespaces for complete isolation.')}</p>
           </div>
         </FadeIn>
       </div>

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import anime from 'animejs';
 import { Terminal, FadeIn } from '@/components/ui';
 import { useProgressStore } from '@/stores/progressStore';
+import { useT } from '@/i18n';
 
 const terminalLines = [
   { type: 'command' as const, content: 'python app.py' },
@@ -15,6 +16,7 @@ const terminalLines = [
 ];
 
 export function Layer0Problem() {
+  const t = useT();
   const [terminalComplete, setTerminalComplete] = useState(false);
   const unlockLayer = useProgressStore((state) => state.unlockLayer);
   const quoteRef = useRef<HTMLQuoteElement>(null);
@@ -76,10 +78,10 @@ export function Layer0Problem() {
         {/* Opening */}
         <FadeIn className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-mono font-bold text-text mb-4">
-            The <span className="text-danger">Problem</span>
+            {t('The ')}<span className="text-danger">{t('Problem')}</span>
           </h1>
           <p className="text-muted text-lg max-w-2xl mx-auto">
-            Before we understand containers, let&apos;s see why they&apos;re needed.
+            {t("Before we understand containers, let's see why they're needed.")}
           </p>
         </FadeIn>
 
@@ -99,19 +101,19 @@ export function Layer0Problem() {
               ref={quoteRef}
               className="text-2xl md:text-3xl font-mono text-text italic opacity-0"
             >
-              &ldquo;But it <span className="text-primary">works</span> on my machine...&rdquo;
+              {t('“But it ')}<span className="text-primary">{t('works')}</span>{t(' on my machine...”')}
             </blockquote>
             <p
               ref={explanationRef}
               className="text-muted mt-4 mb-8 opacity-0"
             >
-              This happens when code works on one machine but fails on another due to different environments.
+              {t('This happens when code works on one machine but fails on another due to different environments.')}
             </p>
             <p
               ref={solutionRef}
               className="text-xl text-text font-mono opacity-0"
             >
-              Containers solve this by letting you <span className="text-primary">package your entire environment</span>.
+              {t('Containers solve this by letting you ')}<span className="text-primary">{t('package your entire environment')}</span>{t('.')}
             </p>
           </div>
         )}

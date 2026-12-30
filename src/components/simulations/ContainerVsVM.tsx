@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import anime from 'animejs';
 import { Box, Server, Cpu, HardDrive, Layers, GripVertical, RotateCcw } from 'lucide-react';
+import { useT } from '@/i18n';
 
 interface App {
   id: string;
@@ -36,9 +37,10 @@ const CONTAINER_OVERHEAD = {
 };
 
 export function ContainerVsVM() {
+  const t = useT();
   const [deployedApps, setDeployedApps] = useState<DeployedApp[]>([]);
   const [draggingApp, setDraggingApp] = useState<App | null>(null);
-  const [showMessage, setShowMessage] = useState<{ text: string; type: 'vm' | 'container' } | null>(null);
+  const [showMessage, setShowMessage] = useState<{ text: string; appName: string; total: number; type: 'vm' | 'container' } | null>(null);
   const [vmHover, setVmHover] = useState(false);
   const [containerHover, setContainerHover] = useState(false);
 
@@ -138,15 +140,19 @@ export function ContainerVsVM() {
     // Show educational message
     if (side === 'vm') {
       setShowMessage({
-        text: `Adding ${draggingApp.name}... + Guest OS (512MB) + Kernel (256MB) + System Libs (128MB) + Services (64MB) = ${draggingApp.size + 960}MB total`,
+        text: 'Adding {name}... + Guest OS (512MB) + Kernel (256MB) + System Libs (128MB) + Services (64MB) = {total}MB total',
+        appName: draggingApp.name,
+        total: draggingApp.size + 960,
         type: 'vm',
       });
     } else {
       const isFirst = containerApps.length === 0;
       setShowMessage({
         text: isFirst
-          ? `Adding ${draggingApp.name}... + Docker Runtime (50MB, shared) + App overhead (10MB) = ${draggingApp.size + 60}MB total`
-          : `Adding ${draggingApp.name}... Uses existing shared kernel! + App overhead (10MB) = ${draggingApp.size + 10}MB added`,
+          ? 'Adding {name}... + Docker Runtime (50MB, shared) + App overhead (10MB) = {total}MB total'
+          : 'Adding {name}... Uses existing shared kernel! + App overhead (10MB) = {total}MB added',
+        appName: draggingApp.name,
+        total: draggingApp.size + (isFirst ? 60 : 10),
         type: 'container',
       });
     }
@@ -175,19 +181,19 @@ export function ContainerVsVM() {
     <div className="bg-surface rounded-xl p-6 border border-muted/30">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <h3 className="font-mono text-lg text-text">Build Your Stack</h3>
+        <h3 className="font-mono text-lg text-text">{t('Build Your Stack')}</h3>
         <button
           onClick={reset}
           className="flex items-center gap-2 px-3 py-1.5 text-xs font-mono text-muted hover:text-text transition-colors"
         >
           <RotateCcw className="w-3 h-3" />
-          Reset
+          {t('Reset')}
         </button>
       </div>
 
       {/* Available Apps to Drag */}
       <div className="mb-6">
-        <p className="text-xs text-muted mb-3 font-mono">Drag apps to deploy:</p>
+        <p className="text-xs text-muted mb-3 font-mono">{t('Drag apps to deploy:')}</p>
         <div className="flex flex-wrap gap-2">
           {AVAILABLE_APPS.map(app => (
             <div
@@ -199,7 +205,7 @@ export function ContainerVsVM() {
             >
               <GripVertical className="w-3 h-3 opacity-50" />
               <Box className="w-4 h-4" />
-              <span className="text-sm font-mono">{app.name}</span>
+              <span className="text-sm font-mono">{t(app.name)}</span>
               <span className="text-xs opacity-60">{app.size}MB</span>
             </div>
           ))}
@@ -220,7 +226,7 @@ export function ContainerVsVM() {
           }`}
         >
           <div className="text-center mb-4">
-            <span className="text-warning font-mono text-sm">Virtual Machine</span>
+            <span className="text-warning font-mono text-sm">{t('Virtual Machine')}</span>
           </div>
 
           {/* VM Stack Visualization */}
@@ -230,18 +236,18 @@ export function ContainerVsVM() {
                 {/* App */}
                 <div className={`rounded p-2 text-xs font-mono text-center ${getAppColor(deployed.app.color)}`}>
                   <Box className="w-3 h-3 inline mr-1" />
-                  {deployed.app.name}
+                  {t(deployed.app.name)}
                 </div>
                 {/* Overhead layers */}
                 <div className="rounded p-1.5 text-xs text-center bg-muted/20 border border-muted/30 text-muted">
-                  System Libs (128MB)
+                  {t('System Libs (128MB)')}
                 </div>
                 <div className="rounded p-1.5 text-xs text-center bg-warning/10 border border-warning/30 text-warning/80">
-                  Guest Kernel (256MB)
+                  {t('Guest Kernel (256MB)')}
                 </div>
                 <div className="rounded p-2 text-xs text-center bg-warning/20 border border-warning/50 text-warning">
                   <Server className="w-3 h-3 inline mr-1" />
-                  Guest OS (512MB)
+                  {t('Guest OS (512MB)')}
                 </div>
                 {index < vmApps.length - 1 && (
                   <div className="border-t border-dashed border-muted/30 my-2" />
@@ -251,7 +257,7 @@ export function ContainerVsVM() {
 
             {vmApps.length === 0 && (
               <div className="text-center text-muted/50 text-sm py-8">
-                Drop apps here
+                {t('Drop apps here')}
               </div>
             )}
           </div>
@@ -279,7 +285,7 @@ export function ContainerVsVM() {
           }`}
         >
           <div className="text-center mb-4">
-            <span className="text-primary font-mono text-sm">Container</span>
+            <span className="text-primary font-mono text-sm">{t('Container')}</span>
           </div>
 
           {/* Container Stack Visualization */}
@@ -293,7 +299,7 @@ export function ContainerVsVM() {
                     className={`rounded p-2 text-xs font-mono text-center flex-1 min-w-[80px] animate-in fade-in slide-in-from-top-2 duration-300 ${getAppColor(deployed.app.color)}`}
                   >
                     <Box className="w-3 h-3 inline mr-1" />
-                    {deployed.app.name}
+                    {t(deployed.app.name)}
                   </div>
                 ))}
               </div>
@@ -301,7 +307,7 @@ export function ContainerVsVM() {
 
             {containerApps.length === 0 && (
               <div className="text-center text-muted/50 text-sm py-8">
-                Drop apps here
+                {t('Drop apps here')}
               </div>
             )}
 
@@ -317,12 +323,12 @@ export function ContainerVsVM() {
 
                 <div className="rounded p-2 text-xs text-center bg-secondary/20 border border-secondary/50 text-secondary">
                   <Layers className="w-3 h-3 inline mr-1" />
-                  Docker Engine (shared)
+                  {t('Docker Engine (shared)')}
                 </div>
                 <div className="rounded p-2 text-xs text-center bg-primary/20 border border-primary/50 text-primary">
                   <Server className="w-3 h-3 inline mr-1" />
-                  Host Kernel
-                  <span className="ml-1 text-[10px] opacity-70">(shared by ALL containers)</span>
+                  {t('Host Kernel')}
+                  <span className="ml-1 text-[10px] opacity-70">{t('(shared by ALL containers)')}</span>
                 </div>
               </div>
             )}
@@ -340,7 +346,7 @@ export function ContainerVsVM() {
               : 'bg-primary/10 border-primary/30 text-primary'
           }`}
         >
-          {showMessage.text}
+          {t(showMessage.text, { name: t(showMessage.appName), total: showMessage.total })}
         </div>
       )}
 
@@ -350,7 +356,7 @@ export function ContainerVsVM() {
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-mono text-muted flex items-center gap-2">
               <HardDrive className="w-3 h-3" />
-              VM Resources
+              {t('VM Resources')}
             </span>
             <span className="text-xs font-mono text-warning">{vmResources}MB</span>
           </div>
@@ -367,7 +373,7 @@ export function ContainerVsVM() {
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-mono text-muted flex items-center gap-2">
               <HardDrive className="w-3 h-3" />
-              Container Resources
+              {t('Container Resources')}
             </span>
             <span className="text-xs font-mono text-primary">{containerResources}MB</span>
           </div>
@@ -384,14 +390,14 @@ export function ContainerVsVM() {
       {/* Insight */}
       {vmApps.length > 0 && containerApps.length > 0 && (
         <div className="mt-6 p-4 bg-background rounded-lg border border-muted/30 text-center">
-          <p className="text-sm text-muted mb-1">Same apps, different overhead:</p>
+          <p className="text-sm text-muted mb-1">{t('Same apps, different overhead:')}</p>
           <p className="font-mono">
             <span className="text-warning">{vmResources}MB</span>
             <span className="text-muted mx-2">vs</span>
             <span className="text-primary">{containerResources}MB</span>
           </p>
           <p className="text-xs text-muted mt-2">
-            Containers use <span className="text-primary font-bold">{Math.round((1 - containerResources / vmResources) * 100)}% less</span> resources!
+            {t('Containers use ')}<span className="text-primary font-bold">{t('{percent}% less', { percent: Math.round((1 - containerResources / vmResources) * 100) })}</span>{t(' resources!')}
           </p>
         </div>
       )}
@@ -399,7 +405,7 @@ export function ContainerVsVM() {
       {/* Key Takeaway */}
       <div className="mt-6 p-4 bg-primary/5 rounded-lg border border-primary/20">
         <p className="text-xs text-muted leading-relaxed">
-          <span className="text-primary font-mono font-bold">Why the difference?</span> VMs virtualize hardware, requiring a full OS per instance. Containers share the host kernel—they&apos;re just isolated processes. No duplicate kernels = massive resource savings.
+          <span className="text-primary font-mono font-bold">{t('Why the difference?')}</span>{t(" VMs virtualize hardware, requiring a full OS per instance. Containers share the host kernel—they're just isolated processes. No duplicate kernels = massive resource savings.")}
         </p>
       </div>
     </div>

@@ -8,10 +8,12 @@ import { LayerCaching } from '@/components/simulations/LayerCaching';
 import { LayerSharingVisualizer } from '@/components/simulations/LayerSharingVisualizer';
 import { useProgressStore, useHydrated } from '@/stores/progressStore';
 import { Layers, ChevronDown } from 'lucide-react';
+import { useT } from '@/i18n';
 
 type ActiveSection = 'builder' | 'cache' | 'sharing';
 
 export function Layer2Images() {
+  const t = useT();
   const { isUnlocked, unlockLayer } = useProgressStore();
   const hydrated = useHydrated();
   const [activeSection, setActiveSection] = useState<ActiveSection>('builder');
@@ -85,12 +87,11 @@ export function Layer2Images() {
           <div className="animate-item opacity-0 flex items-center justify-center gap-3 mb-4">
             <Layers className="w-8 h-8 text-primary" />
             <h2 className="text-4xl md:text-5xl font-mono font-bold text-text">
-              Images & <span className="text-primary">Layers</span>
+              {t('Images & ')}<span className="text-primary">{t('Layers')}</span>
             </h2>
           </div>
           <p className="animate-item opacity-0 text-muted text-lg max-w-2xl mx-auto">
-            Docker images are built in layers. Understanding layers is key to building
-            efficient images.
+            {t('Docker images are built in layers. Understanding layers is key to building efficient images.')}
           </p>
         </div>
 
@@ -102,22 +103,22 @@ export function Layer2Images() {
                 <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-3">
                   <span className="text-primary font-mono font-bold">1</span>
                 </div>
-                <h4 className="font-mono text-sm text-text mb-1">Each instruction = 1 layer</h4>
-                <p className="text-xs text-muted">FROM, RUN, COPY each create a layer</p>
+                <h4 className="font-mono text-sm text-text mb-1">{t('Each instruction = 1 layer')}</h4>
+                <p className="text-xs text-muted">{t('FROM, RUN, COPY each create a layer')}</p>
               </div>
               <div>
                 <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto mb-3">
                   <span className="text-secondary font-mono font-bold">2</span>
                 </div>
-                <h4 className="font-mono text-sm text-text mb-1">Layers are cached</h4>
-                <p className="text-xs text-muted">Unchanged layers are reused on rebuild</p>
+                <h4 className="font-mono text-sm text-text mb-1">{t('Layers are cached')}</h4>
+                <p className="text-xs text-muted">{t('Unchanged layers are reused on rebuild')}</p>
               </div>
               <div>
                 <div className="w-12 h-12 rounded-full bg-warning/20 flex items-center justify-center mx-auto mb-3">
                   <span className="text-warning font-mono font-bold">3</span>
                 </div>
-                <h4 className="font-mono text-sm text-text mb-1">Layers are shared</h4>
-                <p className="text-xs text-muted">Multiple images can share base layers</p>
+                <h4 className="font-mono text-sm text-text mb-1">{t('Layers are shared')}</h4>
+                <p className="text-xs text-muted">{t('Multiple images can share base layers')}</p>
               </div>
             </div>
           </div>
@@ -145,14 +146,14 @@ export function Layer2Images() {
                     ${isComplete ? 'bg-primary text-background' : 'bg-muted/30'}`}>
                     {isComplete ? '✓' : index + 1}
                   </span>
-                  {section.title}
+                  {t(section.title)}
                 </button>
               );
             })}
           </div>
 
           <p className="text-center text-xs text-muted mt-3">
-            {sections.find(s => s.id === activeSection)?.description}
+            {t(sections.find(s => s.id === activeSection)?.description ?? '')}
           </p>
         </FadeIn>
 
@@ -175,16 +176,16 @@ export function Layer2Images() {
         <FadeIn delay={0.4} className="mt-12 text-center">
           <p className="text-xs text-muted">
             {activeSection === 'builder' && !sectionsCompleted.builder && (
-              <>Build an image with at least 3 layers to continue</>
+              <>{t('Build an image with at least 3 layers to continue')}</>
             )}
             {activeSection === 'builder' && sectionsCompleted.builder && (
-              <>Try Layer Caching next to learn about caching</>
+              <>{t('Try Layer Caching next to learn about caching')}</>
             )}
             {activeSection === 'cache' && (
-              <>Click lines to mark them as changed, then rebuild</>
+              <>{t('Click lines to mark them as changed, then rebuild')}</>
             )}
             {activeSection === 'sharing' && (
-              <>Select multiple images to see shared layers</>
+              <>{t('Select multiple images to see shared layers')}</>
             )}
           </p>
         </FadeIn>

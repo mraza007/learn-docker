@@ -11,6 +11,7 @@ import {
   Box,
   Play
 } from 'lucide-react';
+import { useT } from '@/i18n';
 
 type NamespaceType = 'pid' | 'net' | 'mnt' | 'user';
 
@@ -154,6 +155,7 @@ const NAMESPACE_DATA: NamespaceData[] = [
 ];
 
 export function NamespaceExplorer() {
+  const t = useT();
   const [activeNamespace, setActiveNamespace] = useState<NamespaceType>('pid');
   const [containerLaunched, setContainerLaunched] = useState(false);
   const [activeCommand, setActiveCommand] = useState<number | null>(null);
@@ -238,13 +240,13 @@ export function NamespaceExplorer() {
               }`}
             >
               <Icon className="w-4 h-4" />
-              {ns.name}
+              {t(ns.name)}
             </button>
           );
         })}
       </div>
 
-      <p className="text-center text-sm text-muted">{currentData.description}</p>
+      <p className="text-center text-sm text-muted">{t(currentData.description)}</p>
 
       {/* Launch Container Button */}
       {!containerLaunched && (
@@ -255,7 +257,7 @@ export function NamespaceExplorer() {
               font-mono text-sm hover:bg-primary/30 transition-colors border border-primary/30"
           >
             <Play className="w-4 h-4" />
-            Launch Container
+            {t('Launch Container')}
           </button>
         </div>
       )}
@@ -265,7 +267,7 @@ export function NamespaceExplorer() {
         <div className="space-y-4">
           {/* Command buttons */}
           <div className="flex flex-wrap gap-2 justify-center">
-            <span className="text-xs text-muted self-center mr-2">Run:</span>
+            <span className="text-xs text-muted self-center mr-2">{t('Run:')}</span>
             {currentData.commands.map((cmd, index) => (
               <button
                 key={cmd.cmd}
@@ -291,7 +293,7 @@ export function NamespaceExplorer() {
                 <div className="w-2.5 h-2.5 rounded-full bg-primary" />
                 <span className="ml-2 text-xs text-muted font-mono flex items-center gap-1">
                   <Globe className="w-3 h-3" />
-                  host
+                  {t('host')}
                 </span>
               </div>
               <div className="p-4 min-h-[160px] font-mono text-sm">
@@ -304,7 +306,7 @@ export function NamespaceExplorer() {
                   <div key={i} className="text-text">{line}</div>
                 ))}
                 {activeCommand === null && (
-                  <div className="text-muted/50">Click a command above...</div>
+                  <div className="text-muted/50">{t('Click a command above...')}</div>
                 )}
               </div>
             </div>
@@ -317,7 +319,7 @@ export function NamespaceExplorer() {
                 <div className="w-2.5 h-2.5 rounded-full bg-primary" />
                 <span className="ml-2 text-xs text-primary font-mono flex items-center gap-1">
                   <Box className="w-3 h-3" />
-                  container
+                  {t('container')}
                 </span>
               </div>
               <div className="p-4 min-h-[160px] font-mono text-sm">
@@ -327,10 +329,10 @@ export function NamespaceExplorer() {
                   </div>
                 )}
                 {terminalOutputs.container.map((line, i) => (
-                  <div key={i} className="text-primary">{line}</div>
+                  <div key={i} className="text-primary">{t(line)}</div>
                 ))}
                 {activeCommand === null && (
-                  <div className="text-muted/50">Click a command above...</div>
+                  <div className="text-muted/50">{t('Click a command above...')}</div>
                 )}
               </div>
             </div>
@@ -343,8 +345,8 @@ export function NamespaceExplorer() {
               className="p-4 bg-secondary/10 rounded-lg border border-secondary/30 text-center opacity-0"
             >
               <p className="text-sm text-muted">
-                <span className="text-secondary font-mono font-bold">Same command, different result: </span>
-                {currentData.commands[activeCommand].insight}
+                <span className="text-secondary font-mono font-bold">{t('Same command, different result: ')}</span>
+                {t(currentData.commands[activeCommand].insight)}
               </p>
             </div>
           )}
@@ -354,9 +356,7 @@ export function NamespaceExplorer() {
       {/* Key insight */}
       <div className="p-4 bg-primary/10 rounded-lg border border-primary/30">
         <p className="text-sm text-muted">
-          <span className="text-primary font-mono font-bold">The illusion:</span> The container
-          process runs on the host, but namespaces make it <em>think</em> it&apos;s in its own
-          isolated world. No hypervisor, no separate kernel—just clever resource partitioning.
+          <span className="text-primary font-mono font-bold">{t('The illusion:')}</span>{t(' The container process runs on the host, but namespaces make it ')}<em>{t('think')}</em>{t(" it's in its own isolated world. No hypervisor, no separate kernel—just clever resource partitioning.")}
         </p>
       </div>
     </div>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import anime from 'animejs';
 import { Box, Container, Layers, Network, Server } from 'lucide-react';
+import { useT } from '@/i18n';
 
 const FloatingIcon = ({
   Icon,
@@ -150,6 +151,7 @@ const TechIcon = () => {
 };
 
 export function HeroSection() {
+  const t = useT();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLDivElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
@@ -309,7 +311,7 @@ export function HeroSection() {
               Docker
             </h1>
             <div className="text-xl md:text-2xl font-bold text-text tracking-wide">
-              Made Easy
+              {t('Made Easy')}
             </div>
           </div>
         </div>
@@ -319,7 +321,7 @@ export function HeroSection() {
           ref={subtitleRef}
           className="text-lg md:text-2xl font-mono text-muted mb-6 opacity-0"
         >
-          Learn Docker Internals and How It Works
+          {t('Learn Docker Internals and How It Works')}
         </div>
 
         {/* Tagline */}
@@ -327,7 +329,7 @@ export function HeroSection() {
           ref={descRef}
           className="text-base md:text-lg text-muted/70 max-w-xl mx-auto mb-12 opacity-0"
         >
-          An interactive tutorial that teaches you Docker from the ground up.
+          {t('An interactive tutorial that teaches you Docker from the ground up.')}
         </p>
 
         {/* Interactive container preview */}
@@ -347,7 +349,7 @@ export function HeroSection() {
             </div>
             <div className="text-left">
               <div className="text-primary font-mono text-sm mb-1">docker run --interactive</div>
-              <div className="text-text font-semibold">Start Learning</div>
+              <div className="text-text font-semibold">{t('Start Learning')}</div>
             </div>
             <div className="ml-4 text-primary">
               <svg className="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -365,7 +367,7 @@ export function HeroSection() {
         onClick={scrollToContent}
       >
         <div className="flex flex-col items-center gap-3 text-muted hover:text-primary transition-colors">
-          <span className="text-sm font-mono">Scroll to begin</span>
+          <span className="text-sm font-mono">{t('Scroll to begin')}</span>
           <div className="w-6 h-10 rounded-full border-2 border-current flex items-start justify-center p-1.5">
             <div className="scroll-dot w-1.5 h-1.5 rounded-full bg-current" />
           </div>

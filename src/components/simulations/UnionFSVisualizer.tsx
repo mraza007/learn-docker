@@ -12,6 +12,7 @@ import {
   RotateCcw,
   ArrowUp
 } from 'lucide-react';
+import { useT } from '@/i18n';
 
 interface LayerFile {
   id: string;
@@ -71,6 +72,7 @@ const LAYERS: Layer[] = [
 ];
 
 export function UnionFSVisualizer() {
+  const t = useT();
   const [writableChanges, setWritableChanges] = useState<WritableChange[]>([]);
   const [animatingFile, setAnimatingFile] = useState<string | null>(null);
   const [showAnimation, setShowAnimation] = useState(false);
@@ -208,7 +210,7 @@ export function UnionFSVisualizer() {
           >
             <div className="bg-primary text-background px-3 py-1 rounded-lg font-mono text-xs flex items-center gap-2">
               <Copy className="w-3 h-3" />
-              Copying {animatingFile}
+              {t('Copying {file}', { file: animatingFile ?? '' })}
             </div>
             <ArrowUp className="w-6 h-6 text-primary mt-1" />
           </div>
@@ -222,18 +224,18 @@ export function UnionFSVisualizer() {
           >
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-sm text-primary font-bold">Writable Layer</span>
-                <span className="text-xs text-muted">(Container changes)</span>
+                <span className="font-mono text-sm text-primary font-bold">{t('Writable Layer')}</span>
+                <span className="text-xs text-muted">{t('(Container changes)')}</span>
               </div>
               <span className="text-xs bg-primary/20 text-primary px-2 py-0.5 rounded font-mono">
-                Read-Write
+                {t('Read-Write')}
               </span>
             </div>
 
             <div className="flex flex-wrap gap-2 min-h-[40px]">
               {writableChanges.length === 0 ? (
                 <span className="text-xs text-muted/50 italic">
-                  Changes will appear here...
+                  {t('Changes will appear here...')}
                 </span>
               ) : (
                 writableChanges.map((change, index) => (
@@ -271,12 +273,12 @@ export function UnionFSVisualizer() {
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <span className={`font-mono text-sm ${getColorClasses(layer.color, true)}`}>
-                    {layer.name}
+                    {t(layer.name)}
                   </span>
                   <span className="text-xs text-muted">({layer.instruction})</span>
                 </div>
                 <span className="text-xs bg-muted/20 text-muted px-2 py-0.5 rounded font-mono">
-                  Read-Only
+                  {t('Read-Only')}
                 </span>
               </div>
 
@@ -310,7 +312,7 @@ export function UnionFSVisualizer() {
                             onClick={() => handleModifyFile(file, layer.id)}
                             className="w-5 h-5 bg-secondary rounded-full flex items-center justify-center
                               hover:bg-secondary/80 transition-colors"
-                            title="Modify file"
+                            title={t('Modify file')}
                           >
                             <Edit3 className="w-2.5 h-2.5 text-background" />
                           </button>
@@ -318,7 +320,7 @@ export function UnionFSVisualizer() {
                             onClick={() => handleDeleteFile(file, layer.id)}
                             className="w-5 h-5 bg-danger rounded-full flex items-center justify-center
                               hover:bg-danger/80 transition-colors"
-                            title="Delete file"
+                            title={t('Delete file')}
                           >
                             <Trash2 className="w-2.5 h-2.5 text-background" />
                           </button>
@@ -326,10 +328,10 @@ export function UnionFSVisualizer() {
                       )}
 
                       {hasWhiteout && (
-                        <span className="ml-1 text-[10px] text-danger">(hidden)</span>
+                        <span className="ml-1 text-[10px] text-danger">{t('(hidden)')}</span>
                       )}
                       {isModified && (
-                        <span className="ml-1 text-[10px] text-muted">(shadowed)</span>
+                        <span className="ml-1 text-[10px] text-muted">{t('(shadowed)')}</span>
                       )}
                     </div>
                   );
@@ -348,9 +350,9 @@ export function UnionFSVisualizer() {
             font-mono text-sm hover:bg-primary/30 transition-colors border border-primary/30"
         >
           <FileText className="w-4 h-4" />
-          Create New File
+          {t('Create New File')}
         </button>
-        <span className="text-xs text-muted self-center">or hover files above to modify/delete</span>
+        <span className="text-xs text-muted self-center">{t('or hover files above to modify/delete')}</span>
         {writableChanges.length > 0 && (
           <button
             onClick={reset}
@@ -358,7 +360,7 @@ export function UnionFSVisualizer() {
               font-mono text-sm hover:text-text transition-colors"
           >
             <RotateCcw className="w-4 h-4" />
-            Reset
+            {t('Reset')}
           </button>
         )}
       </div>
@@ -375,22 +377,20 @@ export function UnionFSVisualizer() {
           <p className="text-sm text-muted">
             {lastAction.type === 'create' && (
               <>
-                <span className="text-primary font-mono font-bold">New file created </span>
-                directly in the writable layer. Lower layers are untouched.
+                <span className="text-primary font-mono font-bold">{t('New file created ')}</span>
+                {t('directly in the writable layer. Lower layers are untouched.')}
               </>
             )}
             {lastAction.type === 'modify' && (
               <>
-                <span className="text-secondary font-mono font-bold">Copy-on-Write: </span>
-                The original <code className="text-text">{lastAction.file}</code> stays in its layer.
-                A modified copy now exists in the writable layer, which "shadows" the original.
+                <span className="text-secondary font-mono font-bold">{t('Copy-on-Write: ')}</span>
+                {t('The original ')}<code className="text-text">{lastAction.file}</code>{t(' stays in its layer. A modified copy now exists in the writable layer, which "shadows" the original.')}
               </>
             )}
             {lastAction.type === 'delete' && (
               <>
-                <span className="text-danger font-mono font-bold">Whiteout marker created: </span>
-                The original <code className="text-text">{lastAction.file}</code> still exists in its layer!
-                Docker just added <code className="text-danger">.wh.{lastAction.file}</code> to hide it.
+                <span className="text-danger font-mono font-bold">{t('Whiteout marker created: ')}</span>
+                {t('The original ')}<code className="text-text">{lastAction.file}</code>{t(' still exists in its layer! Docker just added ')}<code className="text-danger">.wh.{lastAction.file}</code>{t(' to hide it.')}
               </>
             )}
           </p>
@@ -400,9 +400,8 @@ export function UnionFSVisualizer() {
       {/* Summary insight */}
       <div className="p-4 bg-muted/10 rounded-lg border border-muted/30">
         <p className="text-sm text-muted">
-          <span className="text-text font-mono font-bold">Why this matters: </span>
-          Read-only layers are never modified, so they can be shared between containers and images.
-          Only the thin writable layer is unique to each container—saving massive amounts of disk space.
+          <span className="text-text font-mono font-bold">{t('Why this matters: ')}</span>
+          {t('Read-only layers are never modified, so they can be shared between containers and images. Only the thin writable layer is unique to each container—saving massive amounts of disk space.')}
         </p>
       </div>
     </div>

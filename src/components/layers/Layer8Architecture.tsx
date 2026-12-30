@@ -5,8 +5,10 @@ import { FadeIn } from '@/components/ui';
 import { ArchitectureDiagram } from '@/components/simulations/ArchitectureDiagram';
 import { useProgressStore, useHydrated } from '@/stores/progressStore';
 import { BookOpen, Rocket } from 'lucide-react';
+import { useT } from '@/i18n';
 
 export function Layer8Architecture() {
+  const t = useT();
   const isUnlocked = useProgressStore((state) => state.isUnlocked(8));
   const hydrated = useHydrated();
 
@@ -20,17 +22,17 @@ export function Layer8Architecture() {
         {/* Header */}
         <FadeIn className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-mono font-bold text-text mb-4">
-            The Full <span className="text-primary">Picture</span>
+            {t('The Full ')}<span className="text-primary">{t('Picture')}</span>
           </h2>
           <p className="text-muted text-lg max-w-2xl mx-auto">
-            Now you understand how all the pieces fit together. Here&apos;s Docker&apos;s complete architecture.
+            {t("Now you understand how all the pieces fit together. Here's Docker's complete architecture.")}
           </p>
         </FadeIn>
 
         {/* Architecture diagram */}
         <FadeIn delay={0.2} className="mb-16">
           <h3 className="text-xl font-mono text-text mb-6 text-center">
-            Docker Architecture
+            {t('Docker Architecture')}
           </h3>
           <ArchitectureDiagram />
         </FadeIn>
@@ -39,7 +41,7 @@ export function Layer8Architecture() {
         <FadeIn delay={0.3} className="mb-16">
           <div className="bg-terminal rounded-xl p-6 border border-muted/30">
             <h4 className="font-mono text-lg text-text mb-4">
-              What happens when you run <code className="text-primary">docker run nginx</code>?
+              {t('What happens when you run ')}<code className="text-primary">docker run nginx</code>{t('?')}
             </h4>
             <ol className="space-y-3 text-sm">
               {[
@@ -65,7 +67,7 @@ export function Layer8Architecture() {
                       'bg-muted/20 text-muted'}`}>
                     {i + 1}
                   </span>
-                  <span className="text-muted">{item.step}</span>
+                  <span className="text-muted">{t(item.step)}</span>
                 </motion.li>
               ))}
             </ol>
@@ -74,24 +76,24 @@ export function Layer8Architecture() {
 
         {/* Next steps */}
         <FadeIn delay={0.4}>
-          <h4 className="font-mono text-lg text-text mb-4 text-center">Keep Learning</h4>
+          <h4 className="font-mono text-lg text-text mb-4 text-center">{t('Keep Learning')}</h4>
           <div className="grid md:grid-cols-2 gap-4">
             <div className="bg-surface rounded-xl p-4 border border-muted/30">
               <BookOpen className="w-6 h-6 text-secondary mb-2" />
-              <h5 className="font-mono text-text mb-1">Deep Dives</h5>
+              <h5 className="font-mono text-text mb-1">{t('Deep Dives')}</h5>
               <ul className="text-sm text-muted space-y-1">
-                <li>• Kubernetes for orchestration at scale</li>
-                <li>• Container security & hardening</li>
-                <li>• Building minimal images with multi-stage builds</li>
+                <li>{t('• Kubernetes for orchestration at scale')}</li>
+                <li>{t('• Container security & hardening')}</li>
+                <li>{t('• Building minimal images with multi-stage builds')}</li>
               </ul>
             </div>
             <div className="bg-surface rounded-xl p-4 border border-muted/30">
               <Rocket className="w-6 h-6 text-primary mb-2" />
-              <h5 className="font-mono text-text mb-1">Hands-On Practice</h5>
+              <h5 className="font-mono text-text mb-1">{t('Hands-On Practice')}</h5>
               <ul className="text-sm text-muted space-y-1">
-                <li>• Containerize your own application</li>
-                <li>• Build a CI/CD pipeline with Docker</li>
-                <li>• Try building a container from scratch with namespaces</li>
+                <li>{t('• Containerize your own application')}</li>
+                <li>{t('• Build a CI/CD pipeline with Docker')}</li>
+                <li>{t('• Try building a container from scratch with namespaces')}</li>
               </ul>
             </div>
           </div>

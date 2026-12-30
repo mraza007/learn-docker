@@ -7,8 +7,10 @@ import { ContainerVsVM } from '@/components/simulations/ContainerVsVM';
 import { InteractiveDockerRun } from '@/components/simulations/InteractiveDockerRun';
 import { useProgressStore, useHydrated } from '@/stores/progressStore';
 import { Package } from 'lucide-react';
+import { useT } from '@/i18n';
 
 export function Layer1Basics() {
+  const t = useT();
   const { isUnlocked, unlockLayer } = useProgressStore();
   const hydrated = useHydrated();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,10 +48,10 @@ export function Layer1Basics() {
         {/* Header */}
         <FadeIn className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-mono font-bold text-text mb-4">
-            Container <span className="text-primary">Basics</span>
+            {t('Container ')}<span className="text-primary">{t('Basics')}</span>
           </h2>
           <p className="text-muted text-lg max-w-2xl mx-auto">
-            A container packages your app with everything it needs to run.
+            {t('A container packages your app with everything it needs to run.')}
           </p>
         </FadeIn>
 
@@ -68,13 +70,10 @@ export function Layer1Basics() {
               </div>
               <div>
                 <h3 className="text-xl font-mono text-text mb-2">
-                  Think: Shipping Container
+                  {t('Think: Shipping Container')}
                 </h3>
                 <p className="text-muted">
-                  Just like a shipping container holds everything needed for transport—
-                  regardless of what ship carries it—a Docker container holds your app,
-                  dependencies, and configuration. <span className="text-primary">Same container,
-                  runs anywhere.</span>
+                  {t('Just like a shipping container holds everything needed for transport— regardless of what ship carries it—a Docker container holds your app, dependencies, and configuration. ')}<span className="text-primary">{t('Same container, runs anywhere.')}</span>
                 </p>
               </div>
             </div>
@@ -84,7 +83,7 @@ export function Layer1Basics() {
         {/* Container vs VM comparison */}
         <FadeIn delay={0.3} className="mb-16">
           <h3 className="text-xl font-mono text-text mb-6 text-center">
-            Build Your Stack: VMs vs Containers
+            {t('Build Your Stack: VMs vs Containers')}
           </h3>
           <ContainerVsVM />
         </FadeIn>
@@ -92,7 +91,7 @@ export function Layer1Basics() {
         {/* Interactive Docker Run */}
         <FadeIn delay={0.4} className="mb-8">
           <h3 className="text-xl font-mono text-text mb-6 text-center">
-            Your First Container
+            {t('Your First Container')}
           </h3>
           <InteractiveDockerRun onComplete={handleDockerRunComplete} />
         </FadeIn>
